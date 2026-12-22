@@ -14,6 +14,8 @@
       --sage-dark: #4f6d4a;
       --forest: #2e402c;
       --accent-red: #d96b6b;
+      --amber: #b7791f;
+      --amber-bg: #fdf4e3;
       --border: #d8e2ce;
     }
 
@@ -30,12 +32,12 @@
       background-image: radial-gradient(var(--sage-light) 1.5px, transparent 1.5px);
       background-size: 24px 24px;
       color: var(--forest);
-      padding: 14px 12px 36px;
+      padding: 12px 12px 92px;
       min-height: 100vh;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
@@ -49,8 +51,8 @@
       background: var(--cream-card);
       border: 2px solid var(--sage);
       border-radius: 24px;
-      padding: 18px 14px;
-      margin-bottom: 14px;
+      padding: 16px 14px;
+      margin-bottom: 12px;
       box-shadow: 0 8px 20px rgba(79, 109, 74, 0.08);
     }
 
@@ -63,25 +65,24 @@
     }
 
     .char-svg {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       animation: floaty 3.4s ease-in-out infinite;
       filter: drop-shadow(0 4px 6px rgba(79, 109, 74, 0.14));
     }
-    .char-svg:nth-child(2) { animation-delay: 0.45s; width: 58px; height: 58px; }
+    .char-svg:nth-child(2) { animation-delay: 0.45s; width: 56px; height: 56px; }
     .char-svg:nth-child(3) { animation-delay: 0.9s; }
     .char-svg:nth-child(4) { animation-delay: 1.35s; }
 
     h1 {
       font-family: 'Fredoka', sans-serif;
-      font-size: clamp(1.5rem, 5.5vw, 2rem);
+      font-size: clamp(1.45rem, 5.5vw, 2rem);
       color: var(--sage-dark);
-      letter-spacing: 0.4px;
       line-height: 1.15;
     }
 
     .subtitle {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #6b7d66;
       margin-top: 4px;
     }
@@ -90,6 +91,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
+      align-items: center;
       gap: 8px;
       margin-top: 12px;
     }
@@ -97,7 +99,7 @@
     .mini-btn {
       font-family: 'Quicksand', sans-serif;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       background: var(--cream);
       color: var(--forest);
       border: 1.5px solid var(--border);
@@ -105,30 +107,37 @@
       min-height: 38px;
       padding: 6px 14px;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
+    .mini-btn:hover { border-color: var(--sage-dark); background: var(--sage-light); }
 
-    .mini-btn:hover {
-      border-color: var(--sage-dark);
+    .backup-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
       background: var(--sage-light);
+      color: var(--sage-dark);
+    }
+    .backup-badge.warn {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid #ecc98c;
     }
 
-    /* Sticky horizontal month strip on mobile */
     .month-bar {
       position: sticky;
       top: 8px;
       z-index: 20;
       display: flex;
       gap: 7px;
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 6px;
-      background: rgba(255, 253, 249, 0.94);
+      background: rgba(255, 253, 249, 0.95);
       backdrop-filter: blur(8px);
       border: 1.5px solid var(--border);
       border-radius: 22px;
       overflow-x: auto;
       scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
     }
     .month-bar::-webkit-scrollbar { display: none; }
 
@@ -142,22 +151,42 @@
       padding: 6px 13px;
       border-radius: 16px;
       cursor: pointer;
-      transition: all 0.2s ease;
       font-size: 0.86rem;
       white-space: nowrap;
     }
-
     .month-btn.active {
       background: var(--sage-dark);
       color: var(--cream-card);
-      box-shadow: 0 4px 10px rgba(79, 109, 74, 0.25);
     }
+
+    /* Carry-forward strip */
+    .carry-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--cream-card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .carry-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .carry-toggle input { width: 18px; height: 18px; accent-color: var(--sage-dark); }
 
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .summary-card {
@@ -166,34 +195,54 @@
       border-radius: 20px;
       padding: 12px 10px;
       text-align: center;
-      box-shadow: 0 4px 12px rgba(79, 109, 74, 0.05);
     }
+    .summary-card.highlight { background: var(--sage-light); border-color: var(--sage); }
+    .summary-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--sage-dark); }
+    .summary-value { font-family: 'Fredoka', sans-serif; font-size: clamp(1.15rem, 4.5vw, 1.8rem); margin-top: 4px; }
 
-    .summary-card.highlight {
-      background: var(--sage-light);
-      border-color: var(--sage);
+    /* Year at a glance */
+    .year-box {
+      background: var(--cream-card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      margin-bottom: 14px;
+      overflow: hidden;
     }
-
-    .summary-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--sage-dark);
-    }
-
-    .summary-value {
+    .year-summary-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-family: 'Fredoka', sans-serif;
-      font-size: clamp(1.2rem, 4.5vw, 1.85rem);
-      margin-top: 4px;
-      color: var(--forest);
+      color: var(--sage-dark);
+      font-size: 1rem;
+      cursor: pointer;
     }
+    .year-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 8px;
+      padding: 0 14px 14px;
+    }
+    .year-grid.open { display: grid; }
+    .year-tile {
+      background: var(--cream);
+      border: 1px solid var(--sage-light);
+      border-radius: 14px;
+      padding: 9px 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .year-tile strong { font-family: 'Fredoka', sans-serif; color: var(--sage-dark); display: block; }
 
     .sheets-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .sheet-box {
@@ -201,7 +250,6 @@
       border: 2px solid var(--border);
       border-radius: 22px;
       padding: 16px;
-      box-shadow: 0 6px 16px rgba(79, 109, 74, 0.06);
       display: flex;
       flex-direction: column;
     }
@@ -214,37 +262,29 @@
       padding-bottom: 8px;
       border-bottom: 2px dashed var(--sage-light);
     }
-
-    .sheet-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .sheet-header h2 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.2rem;
-      color: var(--sage-dark);
-    }
-
-    .header-icon {
-      width: 32px;
-      height: 32px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 2px 3px rgba(79, 109, 74, 0.14));
-    }
+    .sheet-title-wrap { display: flex; align-items: center; gap: 8px; }
+    .sheet-header h2 { font-family: 'Fredoka', sans-serif; font-size: 1.2rem; color: var(--sage-dark); }
+    .header-icon { width: 32px; height: 32px; flex-shrink: 0; }
 
     .add-row {
       display: grid;
-      grid-template-columns: 1fr 88px 46px;
+      grid-template-columns: 1fr 118px 48px;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 6px;
     }
 
-    input[type="text"], input[type="number"] {
+    .math-hint {
+      font-size: 0.78rem;
+      color: var(--sage-dark);
+      font-weight: 700;
+      min-height: 18px;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"] {
       font-family: 'Quicksand', sans-serif;
       font-weight: 600;
-      font-size: 16px; /* Prevents iOS auto-zoom on focus */
+      font-size: 16px;
       min-height: 44px;
       padding: 10px 12px;
       border: 1.5px solid var(--border);
@@ -254,7 +294,6 @@
       outline: none;
       width: 100%;
     }
-
     input:focus { border-color: var(--sage-dark); }
 
     .btn-add {
@@ -269,17 +308,9 @@
       font-size: 1rem;
       white-space: nowrap;
     }
-
     .btn-add:hover { background: var(--forest); }
 
-    .entry-list {
-      list-style: none;
-      flex-grow: 1;
-      max-height: 320px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
+    .entry-list { list-style: none; flex-grow: 1; max-height: 320px; overflow-y: auto; }
     .entry-item {
       display: flex;
       justify-content: space-between;
@@ -290,160 +321,153 @@
       background: var(--cream);
       border-radius: 14px;
       border: 1px solid var(--sage-light);
-    }
-
-    .entry-info {
-      font-weight: 600;
-      word-break: break-word;
-    }
-
-    .entry-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .entry-amt {
-      font-family: 'Fredoka', sans-serif;
-      color: var(--sage-dark);
-      font-size: 1.02rem;
-    }
-
-    .btn-del {
-      background: transparent;
-      border: none;
-      color: #9e978e;
-      font-size: 1.25rem;
       cursor: pointer;
-      min-width: 34px;
-      min-height: 34px;
-      border-radius: 10px;
     }
-
-    .btn-del:hover {
-      color: var(--accent-red);
-      background: #fae8e8;
+    .entry-info { font-weight: 600; word-break: break-word; }
+    .entry-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .entry-amt { font-family: 'Fredoka', sans-serif; color: var(--sage-dark); font-size: 1.02rem; }
+    .btn-del {
+      background: transparent; border: none; color: #9e978e; font-size: 1.25rem;
+      cursor: pointer; min-width: 34px; min-height: 34px; border-radius: 10px;
     }
-
-    .empty-msg {
-      text-align: center;
-      color: #8c9c87;
-      font-size: 0.9rem;
-      padding: 20px 0;
-      font-style: italic;
-    }
+    .btn-del:hover { color: var(--accent-red); background: #fae8e8; }
+    .empty-msg { text-align: center; color: #8c9c87; font-size: 0.9rem; padding: 20px 0; font-style: italic; }
 
     .chatbot-box {
       background: var(--cream-card);
       border: 2px solid var(--sage);
       border-radius: 24px;
       padding: 16px;
-      box-shadow: 0 8px 20px rgba(79, 109, 74, 0.08);
     }
-
-    .chat-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
+    .chat-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
     .bot-avatar {
-      width: 50px;
-      height: 50px;
-      background: var(--sage-light);
-      border: 2px solid var(--sage);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 3px;
-      flex-shrink: 0;
+      width: 50px; height: 50px; background: var(--sage-light); border: 2px solid var(--sage);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 3px; flex-shrink: 0;
     }
-
-    .chat-header h3 {
-      font-family: 'Fredoka', sans-serif;
-      color: var(--sage-dark);
-      font-size: 1.15rem;
-    }
-
-    .chat-header p {
-      font-size: 0.84rem;
-      color: #6b7d66;
-    }
+    .chat-header h3 { font-family: 'Fredoka', sans-serif; color: var(--sage-dark); font-size: 1.15rem; }
+    .chat-header p { font-size: 0.84rem; color: #6b7d66; }
 
     .chat-messages {
-      background: var(--cream);
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 12px;
-      min-height: 104px;
-      max-height: 220px;
-      overflow-y: auto;
-      margin-bottom: 10px;
+      background: var(--cream); border: 1.5px solid var(--border); border-radius: 18px;
+      padding: 12px; min-height: 104px; max-height: 240px; overflow-y: auto;
+      margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .msg { padding: 10px 14px; border-radius: 16px; max-width: 90%; font-size: 0.92rem; font-weight: 600; line-height: 1.4; }
+    .msg.bot { background: var(--sage-light); color: var(--forest); align-self: flex-start; border-bottom-left-radius: 4px; }
+    .msg.user { background: var(--sage-dark); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .log-missing-btn {
+      margin-top: 8px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      background: var(--cream-card);
+      color: var(--forest);
+      border: 1.5px solid var(--sage-dark);
+      border-radius: 12px;
+      padding: 6px 11px;
+      cursor: pointer;
+    }
+    .chat-input-row { display: flex; gap: 8px; }
+
+    /* Mobile floating quick-add & bottom sheet */
+    .fab-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      z-index: 30;
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      justify-content: center;
     }
-
-    .msg {
-      padding: 10px 14px;
-      border-radius: 16px;
-      max-width: 88%;
-      font-size: 0.92rem;
-      font-weight: 600;
-      line-height: 1.4;
+    .fab-btn {
+      flex: 1;
+      max-width: 220px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      min-height: 48px;
+      border-radius: 999px;
+      border: 2px solid var(--sage-dark);
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(46, 64, 44, 0.2);
     }
+    .fab-inc { background: var(--cream-card); color: var(--sage-dark); }
+    .fab-exp { background: var(--sage-dark); color: white; }
 
-    .msg.bot {
+    .sheet-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(46, 64, 44, 0.38);
+      align-items: flex-end;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet-modal {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--cream-card);
+      border-radius: 26px 26px 0 0;
+      padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      border-top: 2px solid var(--sage);
+    }
+    .sheet-modal h3 { font-family: 'Fredoka', sans-serif; color: var(--sage-dark); margin-bottom: 12px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .chip {
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+    /* Undo toast */
+    .undo-toast {
+      display: none;
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: var(--forest);
+      color: white;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      gap: 12px;
+      align-items: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+    .undo-toast.open { display: flex; }
+    .undo-toast button {
       background: var(--sage-light);
       color: var(--forest);
-      align-self: flex-start;
-      border-bottom-left-radius: 4px;
-    }
-
-    .msg.user {
-      background: var(--sage-dark);
-      color: white;
-      align-self: flex-end;
-      border-bottom-right-radius: 4px;
-    }
-
-    .chat-input-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .quick-footer {
-      text-align: center;
-      margin-top: 16px;
-      font-size: 0.82rem;
-      color: #7e8f79;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     @media (max-width: 768px) {
       .sheets-grid { grid-template-columns: 1fr; }
-      .month-bar { justify-content: flex-start; }
+      .sheet-box .add-row, .sheet-box .math-hint { display: none; }
     }
 
     @media (min-width: 769px) {
-      body { padding: 20px; }
-      header { padding: 24px 20px; margin-bottom: 24px; border-radius: 28px; }
-      .char-svg { width: 68px; height: 68px; }
-      .char-svg:nth-child(2) { width: 72px; height: 72px; }
+      body { padding: 20px 20px 40px; }
+      .fab-bar { display: none; }
       .month-bar {
-        position: static;
-        flex-wrap: wrap;
-        justify-content: center;
-        background: transparent;
-        border: none;
-        padding: 0;
-        overflow: visible;
+        position: static; flex-wrap: wrap; justify-content: center;
+        background: transparent; border: none; padding: 0; overflow: visible;
       }
-      .summary-grid { gap: 16px; margin-bottom: 24px; }
-      .summary-card { padding: 18px 20px; border-radius: 22px; }
-      .sheets-grid { gap: 20px; margin-bottom: 24px; }
+      .sheets-grid { gap: 20px; }
       .sheet-box, .chatbot-box { padding: 22px; border-radius: 26px; }
     }
   </style>
@@ -454,129 +478,82 @@
   <defs>
     <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#f5a79b" stop-opacity="0.85"/>
-      <stop offset="65%" stop-color="#f7bfb4" stop-opacity="0.4"/>
       <stop offset="100%" stop-color="#f7bfb4" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="eyeGrad" cx="35%" cy="30%" r="70%">
       <stop offset="0%" stop-color="#5a4336"/>
-      <stop offset="55%" stop-color="#2e2018"/>
       <stop offset="100%" stop-color="#17100c"/>
     </radialGradient>
     <radialGradient id="bunnyFur" cx="38%" cy="30%" r="72%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="65%" stop-color="#faf3e8"/>
-      <stop offset="100%" stop-color="#e3d5c0"/>
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#faf3e8"/><stop offset="100%" stop-color="#e3d5c0"/>
     </radialGradient>
     <linearGradient id="bunnyEarIn" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#f9d5ca"/>
-      <stop offset="100%" stop-color="#e7a698"/>
+      <stop offset="0%" stop-color="#f9d5ca"/><stop offset="100%" stop-color="#e7a698"/>
     </linearGradient>
     <radialGradient id="frogSkin" cx="35%" cy="28%" r="75%">
-      <stop offset="0%" stop-color="#cde2b6"/>
-      <stop offset="55%" stop-color="#96b882"/>
-      <stop offset="100%" stop-color="#608250"/>
+      <stop offset="0%" stop-color="#cde2b6"/><stop offset="55%" stop-color="#96b882"/><stop offset="100%" stop-color="#608250"/>
     </radialGradient>
     <radialGradient id="frogBelly" cx="50%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#fffdf5"/>
-      <stop offset="100%" stop-color="#e7e3cb"/>
+      <stop offset="0%" stop-color="#fffdf5"/><stop offset="100%" stop-color="#e7e3cb"/>
     </radialGradient>
     <radialGradient id="bearFur" cx="38%" cy="30%" r="72%">
-      <stop offset="0%" stop-color="#f9efe0"/>
-      <stop offset="58%" stop-color="#e2c9a6"/>
-      <stop offset="100%" stop-color="#bc9a72"/>
+      <stop offset="0%" stop-color="#f9efe0"/><stop offset="58%" stop-color="#e2c9a6"/><stop offset="100%" stop-color="#bc9a72"/>
     </radialGradient>
     <radialGradient id="bearMuzzle" cx="50%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#fffdf9"/>
-      <stop offset="100%" stop-color="#efe2ce"/>
+      <stop offset="0%" stop-color="#fffdf9"/><stop offset="100%" stop-color="#efe2ce"/>
     </radialGradient>
     <radialGradient id="bearEarIn" cx="50%" cy="50%" r="55%">
-      <stop offset="0%" stop-color="#c9a57e"/>
-      <stop offset="100%" stop-color="#9e7b56"/>
+      <stop offset="0%" stop-color="#c9a57e"/><stop offset="100%" stop-color="#9e7b56"/>
     </radialGradient>
     <linearGradient id="leafLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#c9e2ac"/>
-      <stop offset="55%" stop-color="#84ac6d"/>
-      <stop offset="100%" stop-color="#4e7040"/>
+      <stop offset="0%" stop-color="#c9e2ac"/><stop offset="100%" stop-color="#4e7040"/>
     </linearGradient>
     <linearGradient id="leafRight" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#dcecc3"/>
-      <stop offset="55%" stop-color="#9cc084"/>
-      <stop offset="100%" stop-color="#5d804c"/>
+      <stop offset="0%" stop-color="#dcecc3"/><stop offset="100%" stop-color="#5d804c"/>
     </linearGradient>
     <linearGradient id="potGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#dce7d0"/>
-      <stop offset="35%" stop-color="#f8f4e8"/>
-      <stop offset="80%" stop-color="#d4e0c6"/>
-      <stop offset="100%" stop-color="#aec29e"/>
+      <stop offset="0%" stop-color="#dce7d0"/><stop offset="50%" stop-color="#f8f4e8"/><stop offset="100%" stop-color="#aec29e"/>
     </linearGradient>
   </defs>
-
   <symbol id="char-bunny" viewBox="0 0 100 100">
     <ellipse cx="50" cy="89" rx="25" ry="5.5" fill="rgba(79,109,74,0.16)"/>
     <path d="M40 42 C30 28 24 12 32 9 C40 7 45 22 46 39 Z" fill="url(#bunnyFur)" stroke="#8b7a68" stroke-width="1.4"/>
     <path d="M39 38 C33 27 29 16 33 14 C37 13 41 24 43 37 Z" fill="url(#bunnyEarIn)"/>
     <path d="M60 42 C70 28 76 12 68 9 C60 7 55 22 54 39 Z" fill="url(#bunnyFur)" stroke="#8b7a68" stroke-width="1.4"/>
     <path d="M61 38 C67 27 71 16 67 14 C63 13 59 24 57 37 Z" fill="url(#bunnyEarIn)"/>
-    <ellipse cx="50" cy="77" rx="19" ry="12" fill="url(#bunnyFur)" stroke="#8b7a68" stroke-width="1.4"/>
     <path d="M25 58 C25 41 35 34 50 34 C65 34 75 41 75 58 C75 72 64 78 50 78 C36 78 25 72 25 58 Z" fill="url(#bunnyFur)" stroke="#8b7a68" stroke-width="1.5"/>
-    <ellipse cx="44" cy="43" rx="11" ry="5" fill="#ffffff" opacity="0.65"/>
-    <circle cx="32" cy="63" r="8" fill="url(#blushGrad)"/>
-    <circle cx="68" cy="63" r="8" fill="url(#blushGrad)"/>
-    <circle cx="39" cy="55" r="4.6" fill="url(#eyeGrad)"/>
-    <circle cx="37.4" cy="53.3" r="1.6" fill="#ffffff"/>
-    <circle cx="61" cy="55" r="4.6" fill="url(#eyeGrad)"/>
-    <circle cx="59.4" cy="53.3" r="1.6" fill="#ffffff"/>
+    <circle cx="32" cy="63" r="8" fill="url(#blushGrad)"/><circle cx="68" cy="63" r="8" fill="url(#blushGrad)"/>
+    <circle cx="39" cy="55" r="4.6" fill="url(#eyeGrad)"/><circle cx="37.4" cy="53.3" r="1.6" fill="#fff"/>
+    <circle cx="61" cy="55" r="4.6" fill="url(#eyeGrad)"/><circle cx="59.4" cy="53.3" r="1.6" fill="#fff"/>
     <path d="M47 60.5 Q50 59 53 60.5 Q50 64 47 60.5 Z" fill="#e08f86"/>
     <path d="M46 65 Q48 67.5 50 64.5 Q52 67.5 54 65" fill="none" stroke="#6f5b4c" stroke-width="1.4" stroke-linecap="round"/>
-    <ellipse cx="40" cy="83" rx="5.5" ry="3.8" fill="url(#bunnyFur)" stroke="#8b7a68" stroke-width="1.2"/>
-    <ellipse cx="60" cy="83" rx="5.5" ry="3.8" fill="url(#bunnyFur)" stroke="#8b7a68" stroke-width="1.2"/>
   </symbol>
-
   <symbol id="char-frog" viewBox="0 0 100 100">
     <ellipse cx="50" cy="89" rx="29" ry="5.5" fill="rgba(79,109,74,0.18)"/>
-    <ellipse cx="23" cy="75" rx="9" ry="11" transform="rotate(-18 23 75)" fill="url(#frogSkin)" stroke="#48663d" stroke-width="1.4"/>
-    <ellipse cx="77" cy="75" rx="9" ry="11" transform="rotate(18 77 75)" fill="url(#frogSkin)" stroke="#48663d" stroke-width="1.4"/>
     <circle cx="33" cy="34" r="12.5" fill="url(#frogSkin)" stroke="#48663d" stroke-width="1.5"/>
     <circle cx="67" cy="34" r="12.5" fill="url(#frogSkin)" stroke="#48663d" stroke-width="1.5"/>
     <path d="M19 63 C19 42 32 34 50 34 C68 34 81 42 81 63 C81 79 67 86 50 86 C33 86 19 79 19 63 Z" fill="url(#frogSkin)" stroke="#48663d" stroke-width="1.5"/>
-    <ellipse cx="45" cy="43" rx="13" ry="5" fill="#e6f4d5" opacity="0.55"/>
     <ellipse cx="50" cy="74" rx="21" ry="11" fill="url(#frogBelly)"/>
-    <circle cx="33" cy="34" r="8" fill="#ffffff" stroke="#537346" stroke-width="1"/>
-    <circle cx="33.5" cy="34" r="5.2" fill="url(#eyeGrad)"/>
-    <circle cx="31.5" cy="32" r="2" fill="#ffffff"/>
-    <circle cx="67" cy="34" r="8" fill="#ffffff" stroke="#537346" stroke-width="1"/>
-    <circle cx="66.5" cy="34" r="5.2" fill="url(#eyeGrad)"/>
-    <circle cx="64.5" cy="32" r="2" fill="#ffffff"/>
-    <circle cx="28" cy="60" r="8.5" fill="url(#blushGrad)"/>
-    <circle cx="72" cy="60" r="8.5" fill="url(#blushGrad)"/>
+    <circle cx="33" cy="34" r="8" fill="#fff"/><circle cx="33.5" cy="34" r="5.2" fill="url(#eyeGrad)"/><circle cx="31.5" cy="32" r="2" fill="#fff"/>
+    <circle cx="67" cy="34" r="8" fill="#fff"/><circle cx="66.5" cy="34" r="5.2" fill="url(#eyeGrad)"/><circle cx="64.5" cy="32" r="2" fill="#fff"/>
+    <circle cx="28" cy="60" r="8.5" fill="url(#blushGrad)"/><circle cx="72" cy="60" r="8.5" fill="url(#blushGrad)"/>
     <path d="M38 58 Q50 67 62 58" fill="none" stroke="#364f2d" stroke-width="1.9" stroke-linecap="round"/>
   </symbol>
-
   <symbol id="char-bear" viewBox="0 0 100 100">
     <ellipse cx="50" cy="89" rx="26" ry="5.5" fill="rgba(79,109,74,0.16)"/>
-    <circle cx="28" cy="32" r="10.5" fill="url(#bearFur)" stroke="#8a6c4e" stroke-width="1.5"/>
-    <circle cx="28.5" cy="32.5" r="5.5" fill="url(#bearEarIn)"/>
-    <circle cx="72" cy="32" r="10.5" fill="url(#bearFur)" stroke="#8a6c4e" stroke-width="1.5"/>
-    <circle cx="71.5" cy="32.5" r="5.5" fill="url(#bearEarIn)"/>
-    <ellipse cx="50" cy="77" rx="21" ry="12.5" fill="url(#bearFur)" stroke="#8a6c4e" stroke-width="1.5"/>
-    <ellipse cx="50" cy="79" rx="11" ry="7.5" fill="url(#bearMuzzle)"/>
+    <circle cx="28" cy="32" r="10.5" fill="url(#bearFur)" stroke="#8a6c4e" stroke-width="1.5"/><circle cx="28.5" cy="32.5" r="5.5" fill="url(#bearEarIn)"/>
+    <circle cx="72" cy="32" r="10.5" fill="url(#bearFur)" stroke="#8a6c4e" stroke-width="1.5"/><circle cx="71.5" cy="32.5" r="5.5" fill="url(#bearEarIn)"/>
     <path d="M24 56 C24 37 35 28 50 28 C65 28 76 37 76 56 C76 72 64 78 50 78 C36 78 24 72 24 56 Z" fill="url(#bearFur)" stroke="#8a6c4e" stroke-width="1.5"/>
     <ellipse cx="50" cy="63.5" rx="13" ry="9.5" fill="url(#bearMuzzle)"/>
-    <circle cx="31" cy="61" r="7.5" fill="url(#blushGrad)"/>
-    <circle cx="69" cy="61" r="7.5" fill="url(#blushGrad)"/>
-    <circle cx="38" cy="52" r="4.3" fill="url(#eyeGrad)"/>
-    <circle cx="36.5" cy="50.5" r="1.5" fill="#ffffff"/>
-    <circle cx="62" cy="52" r="4.3" fill="url(#eyeGrad)"/>
-    <circle cx="60.5" cy="50.5" r="1.5" fill="#ffffff"/>
+    <circle cx="31" cy="61" r="7.5" fill="url(#blushGrad)"/><circle cx="69" cy="61" r="7.5" fill="url(#blushGrad)"/>
+    <circle cx="38" cy="52" r="4.3" fill="url(#eyeGrad)"/><circle cx="36.5" cy="50.5" r="1.5" fill="#fff"/>
+    <circle cx="62" cy="52" r="4.3" fill="url(#eyeGrad)"/><circle cx="60.5" cy="50.5" r="1.5" fill="#fff"/>
     <ellipse cx="50" cy="59.5" rx="4.8" ry="3.4" fill="#4a3324"/>
-    <path d="M50 63 L50 66 M45.5 67 Q48 69 50 66 Q52 69 54.5 67" fill="none" stroke="#5e4332" stroke-width="1.4" stroke-linecap="round"/>
   </symbol>
-
   <symbol id="char-sprout" viewBox="0 0 100 100">
     <ellipse cx="50" cy="89" rx="21" ry="5" fill="rgba(79,109,74,0.16)"/>
     <path d="M31 64 L69 64 L63 85 Q50 89 37 85 Z" fill="url(#potGrad)" stroke="#627d58" stroke-width="1.5"/>
     <rect x="28" y="59" width="44" height="7" rx="3.5" fill="url(#potGrad)" stroke="#627d58" stroke-width="1.5"/>
-    <ellipse cx="50" cy="61" rx="18" ry="3.2" fill="#755c48"/>
     <path d="M50 61 Q49 48 50 36" fill="none" stroke="#547a44" stroke-width="3.2" stroke-linecap="round"/>
     <path d="M50 45 C31 44 17 29 22 20 C29 14 48 22 50 45 Z" fill="url(#leafLeft)" stroke="#446438" stroke-width="1.4"/>
     <path d="M50 41 C69 40 83 24 77 15 C70 9 52 18 50 41 Z" fill="url(#leafRight)" stroke="#446438" stroke-width="1.4"/>
@@ -586,23 +563,29 @@
 <div class="container">
   <header>
     <div class="characters-row">
-      <svg class="char-svg" aria-label="Plush Bunny"><use href="#char-bunny"/></svg>
-      <svg class="char-svg" aria-label="Matcha Frog"><use href="#char-frog"/></svg>
-      <svg class="char-svg" aria-label="Cream Teddy Bear"><use href="#char-bear"/></svg>
-      <svg class="char-svg" aria-label="Botanical Sprout"><use href="#char-sprout"/></svg>
+      <svg class="char-svg"><use href="#char-bunny"/></svg>
+      <svg class="char-svg"><use href="#char-frog"/></svg>
+      <svg class="char-svg"><use href="#char-bear"/></svg>
+      <svg class="char-svg"><use href="#char-sprout"/></svg>
     </div>
-
     <h1>2027 Cozy Balance Sheet</h1>
     <p class="subtitle">Track freely, keep it cute, and catch every missing rupee! 🍃</p>
-
     <div class="backup-row">
       <button class="mini-btn" onclick="exportBackup()">Download Backup</button>
       <button class="mini-btn" onclick="document.getElementById('importFile').click()">Restore Backup</button>
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)" />
+      <span class="backup-badge" id="backupBadge">Backup: not saved yet</span>
     </div>
-
     <div class="month-bar" id="monthBar"></div>
   </header>
+
+  <div class="carry-bar">
+    <label class="carry-toggle">
+      <input type="checkbox" id="carryToggle" onchange="toggleCarry()" />
+      <span>Carry over last month's balance</span>
+    </label>
+    <span id="carryAmountLabel">Carried in: ₹0</span>
+  </div>
 
   <div class="summary-grid">
     <div class="summary-card">
@@ -619,83 +602,161 @@
     </div>
   </div>
 
+  <div class="year-box">
+    <button class="year-summary-btn" onclick="toggleYearGrid()">
+      <span>2027 Year-at-a-Glance</span>
+      <span id="yearToggleText">Show ▾</span>
+    </button>
+    <div class="year-grid" id="yearGrid"></div>
+  </div>
+
   <div class="sheets-grid">
     <div class="sheet-box">
       <div class="sheet-header">
         <div class="sheet-title-wrap">
-          <svg class="header-icon" aria-label="Teddy Bear"><use href="#char-bear"/></svg>
+          <svg class="header-icon"><use href="#char-bear"/></svg>
           <h2>Income (<span class="current-month-label">Jan</span>)</h2>
         </div>
-        <svg class="header-icon" aria-label="Matcha Frog"><use href="#char-frog"/></svg>
+        <svg class="header-icon"><use href="#char-frog"/></svg>
       </div>
       <div class="add-row">
         <input type="text" id="incDesc" placeholder="salary, aaji pension, found in bag" />
-        <input type="number" id="incAmt" inputmode="decimal" placeholder="₹" />
-        <button class="btn-add" onclick="addEntry('income')">+</button>
+        <input type="text" id="incAmt" inputmode="decimal" placeholder="₹ or 50+20" oninput="previewMath('incAmt','incMath')" />
+        <button class="btn-add" onclick="addFromDesktop('income')">+</button>
       </div>
+      <div class="math-hint" id="incMath"></div>
       <ul class="entry-list" id="incomeList"></ul>
     </div>
 
     <div class="sheet-box">
       <div class="sheet-header">
         <div class="sheet-title-wrap">
-          <svg class="header-icon" aria-label="Bunny"><use href="#char-bunny"/></svg>
+          <svg class="header-icon"><use href="#char-bunny"/></svg>
           <h2>Expenses (<span class="current-month-label">Jan</span>)</h2>
         </div>
-        <svg class="header-icon" aria-label="Sprout"><use href="#char-sprout"/></svg>
+        <svg class="header-icon"><use href="#char-sprout"/></svg>
       </div>
       <div class="add-row">
         <input type="text" id="expDesc" placeholder="pani puri, momos, dahi" />
-        <input type="number" id="expAmt" inputmode="decimal" placeholder="₹" />
-        <button class="btn-add" onclick="addEntry('expense')">+</button>
+        <input type="text" id="expAmt" inputmode="decimal" placeholder="₹ or 60+50+25" oninput="previewMath('expAmt','expMath')" />
+        <button class="btn-add" onclick="addFromDesktop('expense')">+</button>
       </div>
+      <div class="math-hint" id="expMath"></div>
       <ul class="entry-list" id="expenseList"></ul>
     </div>
   </div>
 
   <div class="chatbot-box">
     <div class="chat-header">
-      <div class="bot-avatar">
-        <svg width="100%" height="100%" aria-label="Matcha Frog Bot"><use href="#char-frog"/></svg>
-      </div>
+      <div class="bot-avatar"><svg width="100%" height="100%"><use href="#char-frog"/></svg></div>
       <div>
         <h3>Matcha Frog Money Detective</h3>
         <p>Tell me how much money you <b>actually</b> have left (e.g. type <b>911</b> or <b>I only have 911 left</b>) and I'll find any missing record!</p>
       </div>
     </div>
-
     <div class="chat-messages" id="chatMessages">
-      <div class="msg bot">
-        Ribbit! 🌿 Count the cash in your wallet/bank and tell me how much you actually have left right now. I'll compare it with your <span class="current-month-label">Jan</span> 2027 sheet!
-      </div>
+      <div class="msg bot">Ribbit! 🌿 Count the cash in your wallet/bank and tell me how much you actually have left right now. I'll compare it with your <span class="current-month-label">Jan</span> 2027 sheet!</div>
     </div>
-
     <div class="chat-input-row">
       <input type="text" id="chatInput" placeholder="e.g., I just have 911 rs left..." onkeydown="if(event.key==='Enter') checkMoney()" />
       <button class="btn-add" onclick="checkMoney()">Check ✨</button>
     </div>
   </div>
+</div>
 
-  <div class="quick-footer">
-    Auto-saved locally on your device for 2027 💚 | No rigid categories—just write your life!
+<!-- Mobile Quick-Add Bar -->
+<div class="fab-bar">
+  <button class="fab-btn fab-inc" onclick="openSheet('income')">+ Income</button>
+  <button class="fab-btn fab-exp" onclick="openSheet('expense')">+ Expense</button>
+</div>
+
+<!-- Mobile Bottom Sheet (Add & Edit) -->
+<div class="sheet-backdrop" id="sheetBackdrop" onclick="if(event.target===this) closeSheet()">
+  <div class="sheet-modal">
+    <h3 id="sheetTitle">Add Expense</h3>
+    <div class="chip-row" id="quickChips"></div>
+    <input type="text" id="sheetDesc" placeholder="Note (e.g. pani puri, momos, salary)" style="margin-bottom:10px;" />
+    <input type="text" id="sheetAmt" inputmode="decimal" placeholder="Amount or math (e.g. 60+50+25)" oninput="previewMath('sheetAmt','sheetMath')" />
+    <div class="math-hint" id="sheetMath"></div>
+    <div class="modal-actions">
+      <button class="mini-btn" style="flex:1" onclick="closeSheet()">Cancel</button>
+      <button class="btn-add" style="flex:2" onclick="saveSheetEntry()">Save Entry</button>
+    </div>
   </div>
 </div>
 
-<script>
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  let currentMonth = "Jan";
+<!-- Undo Toast -->
+<div class="undo-toast" id="undoToast">
+  <span id="undoText">Entry deleted</span>
+  <button onclick="undoDelete()">Undo</button>
+</div>
 
-  let data = JSON.parse(localStorage.getItem("balanceSheet2027")) || {};
+<script>
+  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  let currentMonth = "Jan";
+  let lastDeleted = null;
+  let undoTimer = null;
+  let sheetState = { type: "expense", editIndex: null };
+
+  const stored = JSON.parse(localStorage.getItem("balanceSheet2027_v2")) || {};
+  let data = stored.months || {};
+  let carryEnabled = stored.carryEnabled || {};
+  let lastBackupAt = stored.lastBackupAt || null;
+
   months.forEach(m => {
     if (!data[m]) data[m] = { income: [], expense: [] };
+    if (typeof carryEnabled[m] !== "boolean") carryEnabled[m] = m !== "Jan";
   });
 
   function saveData() {
-    localStorage.setItem("balanceSheet2027", JSON.stringify(data));
+    localStorage.setItem("balanceSheet2027_v2", JSON.stringify({ months: data, carryEnabled, lastBackupAt }));
+  }
+
+  function evalMath(raw) {
+    const cleaned = String(raw || "").replace(/₹|rs|,/gi, "").trim();
+    if (!cleaned) return null;
+    if (!/^[0-9+\-*/().\s]+$/.test(cleaned)) return null;
+    try {
+      const val = Function(`"use strict"; return (${cleaned});`)();
+      return typeof val === "number" && Number.isFinite(val) && val > 0 ? val : null;
+    } catch { return null; }
+  }
+
+  function previewMath(inputId, hintId) {
+    const val = evalMath(document.getElementById(inputId).value);
+    document.getElementById(hintId).textContent = val !== null ? `= ₹${val.toFixed(0)}` : "";
+  }
+
+  function getMonthTotals(m, visited = new Set()) {
+    const inc = data[m].income.reduce((s, i) => s + i.amt, 0);
+    const exp = data[m].expense.reduce((s, e) => s + e.amt, 0);
+    const idx = months.indexOf(m);
+    let carry = 0;
+    if (carryEnabled[m] && idx > 0 && !visited.has(m)) {
+      visited.add(m);
+      carry = getMonthTotals(months[idx - 1], visited).balance;
+    }
+    return { inc, exp, carry, balance: carry + inc - exp };
+  }
+
+  function updateBackupBadge() {
+    const badge = document.getElementById("backupBadge");
+    if (!lastBackupAt) {
+      badge.textContent = "Backup: not saved yet";
+      badge.className = "backup-badge warn";
+      return;
+    }
+    const days = Math.floor((Date.now() - lastBackupAt) / 86400000);
+    const label = new Date(lastBackupAt).toLocaleDateString([], { day: "numeric", month: "short" });
+    badge.textContent = days >= 14 ? `Backup old (${label})` : `Backed up ${label}`;
+    badge.className = days >= 14 ? "backup-badge warn" : "backup-badge";
   }
 
   function exportBackup() {
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    lastBackupAt = Date.now();
+    saveData();
+    updateBackupBadge();
+    const blob = new Blob([JSON.stringify({ months: data, carryEnabled, lastBackupAt }, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -711,20 +772,55 @@
     reader.onload = () => {
       try {
         const parsed = JSON.parse(reader.result);
+        const src = parsed.months || parsed;
         months.forEach(m => {
           data[m] = {
-            income: Array.isArray(parsed?.[m]?.income) ? parsed[m].income : [],
-            expense: Array.isArray(parsed?.[m]?.expense) ? parsed[m].expense : []
+            income: Array.isArray(src?.[m]?.income) ? src[m].income : [],
+            expense: Array.isArray(src?.[m]?.expense) ? src[m].expense : []
           };
+          if (parsed.carryEnabled && typeof parsed.carryEnabled[m] === "boolean") carryEnabled[m] = parsed.carryEnabled[m];
         });
+        lastBackupAt = Date.now();
         saveData();
+        updateBackupBadge();
         renderSheet();
         alert("Backup restored! 🎉");
-      } catch {
-        alert("Oops! That backup file didn't look valid.");
-      }
+      } catch { alert("That backup file didn't look valid."); }
     };
     reader.readAsText(file);
+  }
+
+  function toggleCarry() {
+    carryEnabled[currentMonth] = document.getElementById("carryToggle").checked;
+    saveData();
+    renderSheet();
+  }
+
+  function toggleYearGrid() {
+    const grid = document.getElementById("yearGrid");
+    const open = grid.classList.toggle("open");
+    document.getElementById("yearToggleText").textContent = open ? "Hide ▴" : "Show ▾";
+    if (open) renderYearGrid();
+  }
+
+  function renderYearGrid() {
+    const grid = document.getElementById("yearGrid");
+    grid.innerHTML = months.map(m => {
+      const t = getMonthTotals(m);
+      return `<div class="year-tile" onclick="selectMonth('${m}')">
+        <strong>${m} '27</strong>
+        <div>In: ₹${t.inc.toFixed(0)}</div>
+        <div>Out: ₹${t.exp.toFixed(0)}</div>
+        <div>Left: ₹${t.balance.toFixed(0)}</div>
+      </div>`;
+    }).join("");
+  }
+
+  function selectMonth(m) {
+    currentMonth = m;
+    renderMonthButtons();
+    renderSheet();
+    resetChatHint();
   }
 
   function renderMonthButtons() {
@@ -735,10 +831,7 @@
       btn.className = "month-btn" + (m === currentMonth ? " active" : "");
       btn.textContent = m + " '27";
       btn.onclick = () => {
-        currentMonth = m;
-        renderMonthButtons();
-        renderSheet();
-        resetChatHint();
+        selectMonth(m);
         btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       };
       bar.appendChild(btn);
@@ -747,121 +840,165 @@
 
   function renderSheet() {
     document.querySelectorAll(".current-month-label").forEach(el => el.textContent = currentMonth);
+    document.getElementById("carryToggle").checked = !!carryEnabled[currentMonth];
+
+    const t = getMonthTotals(currentMonth);
+    document.getElementById("carryAmountLabel").textContent =
+      currentMonth === "Jan" ? "Jan starts fresh" : `Carried in: ₹${t.carry.toFixed(0)}`;
 
     const monthData = data[currentMonth];
-    const incList = document.getElementById("incomeList");
-    const expList = document.getElementById("expenseList");
+    const renderList = (type, elId, emoji, emptyText) => {
+      const list = document.getElementById(elId);
+      list.innerHTML = monthData[type].length === 0
+        ? `<div class="empty-msg">${emptyText}</div>`
+        : monthData[type].map((item, idx) => `
+            <li class="entry-item" onclick="openSheet('${type}', ${idx})">
+              <div class="entry-info">${emoji} ${escapeHtml(item.desc)}</div>
+              <div class="entry-right">
+                <span class="entry-amt">${type === "income" ? "+" : "-"}₹${item.amt.toFixed(0)}</span>
+                <button class="btn-del" onclick="event.stopPropagation(); deleteEntry('${type}', ${idx})" title="Remove">×</button>
+              </div>
+            </li>`).join("");
+    };
 
-    incList.innerHTML = monthData.income.length === 0
-      ? `<div class="empty-msg">No income added yet for ${currentMonth} 🌱</div>`
-      : monthData.income.map((item, idx) => `
-          <li class="entry-item">
-            <div class="entry-info">✨ ${escapeHtml(item.desc)}</div>
-            <div class="entry-right">
-              <span class="entry-amt">+₹${item.amt.toFixed(0)}</span>
-              <button class="btn-del" onclick="deleteEntry('income', ${idx})" title="Remove">×</button>
-            </div>
-          </li>
-        `).join("");
+    renderList("income", "incomeList", "✨", `No income added yet for ${currentMonth} 🌱`);
+    renderList("expense", "expenseList", "🍃", `No expenses added yet for ${currentMonth} 🍵`);
 
-    expList.innerHTML = monthData.expense.length === 0
-      ? `<div class="empty-msg">No expenses added yet for ${currentMonth} 🍵</div>`
-      : monthData.expense.map((item, idx) => `
-          <li class="entry-item">
-            <div class="entry-info">🍃 ${escapeHtml(item.desc)}</div>
-            <div class="entry-right">
-              <span class="entry-amt">-₹${item.amt.toFixed(0)}</span>
-              <button class="btn-del" onclick="deleteEntry('expense', ${idx})" title="Remove">×</button>
-            </div>
-          </li>
-        `).join("");
+    document.getElementById("totalIncome").textContent = "₹" + (t.inc + (carryEnabled[currentMonth] ? t.carry : 0)).toFixed(0);
+    document.getElementById("totalExpense").textContent = "₹" + t.exp.toFixed(0);
+    document.getElementById("expectedBalance").textContent = "₹" + t.balance.toFixed(0);
 
-    const totalInc = monthData.income.reduce((sum, i) => sum + i.amt, 0);
-    const totalExp = monthData.expense.reduce((sum, e) => sum + e.amt, 0);
-    const balance = totalInc - totalExp;
-
-    document.getElementById("totalIncome").textContent = "₹" + totalInc.toFixed(0);
-    document.getElementById("totalExpense").textContent = "₹" + totalExp.toFixed(0);
-    document.getElementById("expectedBalance").textContent = "₹" + balance.toFixed(0);
+    if (document.getElementById("yearGrid").classList.contains("open")) renderYearGrid();
   }
 
-  function addEntry(type) {
+  function addFromDesktop(type) {
     const descEl = document.getElementById(type === "income" ? "incDesc" : "expDesc");
     const amtEl = document.getElementById(type === "income" ? "incAmt" : "expAmt");
-
     const desc = descEl.value.trim();
-    const amt = parseFloat(amtEl.value);
-
-    if (!desc || isNaN(amt) || amt <= 0) {
-      alert("Please type both a short note and a valid amount! 😊");
-      return;
-    }
-
+    const amt = evalMath(amtEl.value);
+    if (!desc || amt === null) return alert("Type a short note and a valid amount or math (like 60+50+25)!");
     data[currentMonth][type].push({ desc, amt });
     saveData();
-    descEl.value = "";
-    amtEl.value = "";
+    descEl.value = ""; amtEl.value = "";
+    previewMath(type === "income" ? "incAmt" : "expAmt", type === "income" ? "incMath" : "expMath");
+    renderSheet();
+  }
+
+  function openSheet(type, editIndex = null) {
+    sheetState = { type, editIndex };
+    const existing = editIndex !== null ? data[currentMonth][type][editIndex] : null;
+    document.getElementById("sheetTitle").textContent =
+      (editIndex !== null ? "Edit " : "Add ") + (type === "income" ? "Income" : "Expense") + ` (${currentMonth})`;
+    document.getElementById("sheetDesc").value = existing ? existing.desc : "";
+    document.getElementById("sheetAmt").value = existing ? existing.amt : "";
+    document.getElementById("sheetMath").textContent = "";
+
+    const chips = type === "expense"
+      ? ["pani puri", "momos", "dahi", "auto", "snacks"]
+      : ["salary", "aaji pension", "found in bag"];
+    document.getElementById("quickChips").innerHTML = chips.map(c =>
+      `<button class="chip" onclick="document.getElementById('sheetDesc').value='${c}'">${c}</button>`
+    ).join("");
+
+    document.getElementById("sheetBackdrop").classList.add("open");
+    setTimeout(() => document.getElementById("sheetDesc").focus(), 60);
+  }
+
+  function closeSheet() {
+    document.getElementById("sheetBackdrop").classList.remove("open");
+  }
+
+  function saveSheetEntry() {
+    const desc = document.getElementById("sheetDesc").value.trim();
+    const amt = evalMath(document.getElementById("sheetAmt").value);
+    if (!desc || amt === null) return alert("Type a note and a valid amount or math!");
+    const { type, editIndex } = sheetState;
+    if (editIndex !== null) data[currentMonth][type][editIndex] = { desc, amt };
+    else data[currentMonth][type].push({ desc, amt });
+    saveData();
+    closeSheet();
     renderSheet();
   }
 
   function deleteEntry(type, index) {
+    const removed = data[currentMonth][type][index];
+    lastDeleted = { month: currentMonth, type, index, item: removed };
     data[currentMonth][type].splice(index, 1);
     saveData();
     renderSheet();
+    const toast = document.getElementById("undoToast");
+    document.getElementById("undoText").textContent = `Deleted "${removed.desc}"`;
+    toast.classList.add("open");
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(() => toast.classList.remove("open"), 5000);
   }
 
-  document.getElementById("incAmt").addEventListener("keydown", e => { if (e.key === "Enter") addEntry("income"); });
-  document.getElementById("expAmt").addEventListener("keydown", e => { if (e.key === "Enter") addEntry("expense"); });
+  function undoDelete() {
+    if (!lastDeleted) return;
+    data[lastDeleted.month][lastDeleted.type].splice(lastDeleted.index, 0, lastDeleted.item);
+    lastDeleted = null;
+    saveData();
+    renderSheet();
+    document.getElementById("undoToast").classList.remove("open");
+  }
 
   function resetChatHint() {
+    document.getElementById("chatMessages").innerHTML =
+      `<div class="msg bot">Switched to <b>${currentMonth} 2027</b>! 🐸 Tell me how much cash you actually have left right now, and I'll check if any money record is missing.</div>`;
+  }
+
+  function logMissingSpend(amt) {
+    data[currentMonth].expense.push({ desc: "missing / untracked spend", amt });
+    saveData();
+    renderSheet();
     const box = document.getElementById("chatMessages");
-    box.innerHTML = `<div class="msg bot">Switched to <b>${currentMonth} 2027</b>! 🐸 Tell me how much cash you actually have left right now, and I'll check if any money record is missing.</div>`;
+    box.innerHTML += `<div class="msg bot">Logged <b>-₹${amt.toFixed(0)}</b> as <i>missing / untracked spend</i> in ${currentMonth}! 🍃</div>`;
+    box.scrollTop = box.scrollHeight;
   }
 
   function checkMoney() {
     const inputEl = document.getElementById("chatInput");
     const text = inputEl.value.trim();
     if (!text) return;
-
-    const chatBox = document.getElementById("chatMessages");
-    chatBox.innerHTML += `<div class="msg user">${escapeHtml(text)}</div>`;
+    const box = document.getElementById("chatMessages");
+    box.innerHTML += `<div class="msg user">${escapeHtml(text)}</div>`;
     inputEl.value = "";
 
     const match = text.match(/\d+(\.\d+)?/);
     if (!match) {
-      chatBox.innerHTML += `<div class="msg bot">Oops! I didn't catch the amount. Try typing just the number you have left, like <b>911</b>! 🐰</div>`;
-      chatBox.scrollTop = chatBox.scrollHeight;
+      box.innerHTML += `<div class="msg bot">Oops! I didn't catch the amount. Try typing just the number you have left, like <b>911</b>! 🐰</div>`;
+      box.scrollTop = box.scrollHeight;
       return;
     }
 
     const actualLeft = parseFloat(match[0]);
-    const monthData = data[currentMonth];
-    const totalInc = monthData.income.reduce((sum, i) => sum + i.amt, 0);
-    const totalExp = monthData.expense.reduce((sum, e) => sum + e.amt, 0);
-    const expectedLeft = totalInc - totalExp;
+    const expectedLeft = getMonthTotals(currentMonth).balance;
     const diff = expectedLeft - actualLeft;
 
     let reply = "";
     if (Math.abs(diff) < 0.01) {
       reply = `Woohoo! 🎉 Perfect match! Your ${currentMonth} balance sheet says <b>₹${expectedLeft.toFixed(0)}</b> and you actually have <b>₹${actualLeft.toFixed(0)}</b>. Zero missing records!`;
     } else if (diff > 0) {
-      reply = `Uh oh! 🔍 According to your sheet, you should have <b>₹${expectedLeft.toFixed(0)}</b> left, but you only have <b>₹${actualLeft.toFixed(0)}</b>.<br><br>👉 <b>₹${diff.toFixed(0)} ka record is missing!</b> (Maybe a small snack, pani puri, or auto ride you forgot to write down?)`;
+      reply = `Uh oh! 🔍 According to your sheet, you should have <b>₹${expectedLeft.toFixed(0)}</b> left, but you only have <b>₹${actualLeft.toFixed(0)}</b>.<br><br>👉 <b>₹${diff.toFixed(0)} ka record is missing!</b> (Maybe a small snack, pani puri, or auto ride you forgot to write down?)<br><button class="log-missing-btn" onclick="logMissingSpend(${diff.toFixed(2)})">Log ₹${diff.toFixed(0)} missing spend</button>`;
     } else {
       const extra = Math.abs(diff);
       reply = `Oho! Lucky day! ✨ According to your sheet, you should have <b>₹${expectedLeft.toFixed(0)}</b> left, but you actually have <b>₹${actualLeft.toFixed(0)}</b>.<br><br>👉 You have <b>₹${extra.toFixed(0)} extra</b>! (Maybe you forgot to log some income or got some cash back?)`;
     }
 
-    chatBox.innerHTML += `<div class="msg bot">${reply}</div>`;
-    chatBox.scrollTop = chatBox.scrollHeight;
+    box.innerHTML += `<div class="msg bot">${reply}</div>`;
+    box.scrollTop = box.scrollHeight;
   }
 
   function escapeHtml(str) {
     return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   }
 
+  document.getElementById("incAmt").addEventListener("keydown", e => { if (e.key === "Enter") addFromDesktop("income"); });
+  document.getElementById("expAmt").addEventListener("keydown", e => { if (e.key === "Enter") addFromDesktop("expense"); });
+
+  updateBackupBadge();
   renderMonthButtons();
   renderSheet();
 </script>
-
 </body>
 </html>
