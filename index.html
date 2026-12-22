@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f6d4a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>2027 Aesthetic Balance Sheet 🌿</title>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -36,10 +39,7 @@
       min-height: 100vh;
     }
 
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-    }
+    .container { max-width: 980px; margin: 0 auto; }
 
     @keyframes floaty {
       0%, 100% { transform: translateY(0px); }
@@ -81,11 +81,7 @@
       line-height: 1.15;
     }
 
-    .subtitle {
-      font-size: 0.88rem;
-      color: #6b7d66;
-      margin-top: 4px;
-    }
+    .subtitle { font-size: 0.88rem; color: #6b7d66; margin-top: 4px; }
 
     .backup-row {
       display: flex;
@@ -154,12 +150,8 @@
       font-size: 0.86rem;
       white-space: nowrap;
     }
-    .month-btn.active {
-      background: var(--sage-dark);
-      color: var(--cream-card);
-    }
+    .month-btn.active { background: var(--sage-dark); color: var(--cream-card); }
 
-    /* Carry-forward strip */
     .carry-bar {
       display: flex;
       flex-wrap: wrap;
@@ -174,12 +166,7 @@
       font-size: 0.88rem;
       font-weight: 600;
     }
-    .carry-toggle {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
+    .carry-toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; }
     .carry-toggle input { width: 18px; height: 18px; accent-color: var(--sage-dark); }
 
     .summary-grid {
@@ -200,7 +187,6 @@
     .summary-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--sage-dark); }
     .summary-value { font-family: 'Fredoka', sans-serif; font-size: clamp(1.15rem, 4.5vw, 1.8rem); margin-top: 4px; }
 
-    /* Year at a glance */
     .year-box {
       background: var(--cream-card);
       border: 1.5px solid var(--border);
@@ -369,7 +355,6 @@
     }
     .chat-input-row { display: flex; gap: 8px; }
 
-    /* Mobile floating quick-add & bottom sheet */
     .fab-bar {
       position: fixed;
       left: 12px;
@@ -426,7 +411,6 @@
     }
     .modal-actions { display: flex; gap: 8px; margin-top: 10px; }
 
-    /* Undo toast */
     .undo-toast {
       display: none;
       position: fixed;
@@ -569,7 +553,7 @@
       <svg class="char-svg"><use href="#char-sprout"/></svg>
     </div>
     <h1>2027 Cozy Balance Sheet</h1>
-    <p class="subtitle">Track freely, keep it cute, and catch every missing rupee! 🍃</p>
+    <p class="subtitle">Auto-saves on your device • Private per phone • Catch every missing rupee! 🍃</p>
     <div class="backup-row">
       <button class="mini-btn" onclick="exportBackup()">Download Backup</button>
       <button class="mini-btn" onclick="document.getElementById('importFile').click()">Restore Backup</button>
@@ -620,8 +604,8 @@
         <svg class="header-icon"><use href="#char-frog"/></svg>
       </div>
       <div class="add-row">
-        <input type="text" id="incDesc" placeholder="salary, aaji pension, found in bag" />
-        <input type="text" id="incAmt" inputmode="decimal" placeholder="₹ or 50+20" oninput="previewMath('incAmt','incMath')" />
+        <input type="text" id="incDesc" placeholder="salary, aaji pension, gift, found in bag" />
+        <input type="text" id="incAmt" inputmode="decimal" placeholder="₹ or 500+200" oninput="previewMath('incAmt','incMath')" />
         <button class="btn-add" onclick="addFromDesktop('income')">+</button>
       </div>
       <div class="math-hint" id="incMath"></div>
@@ -664,13 +648,11 @@
   </div>
 </div>
 
-<!-- Mobile Quick-Add Bar -->
 <div class="fab-bar">
   <button class="fab-btn fab-inc" onclick="openSheet('income')">+ Income</button>
   <button class="fab-btn fab-exp" onclick="openSheet('expense')">+ Expense</button>
 </div>
 
-<!-- Mobile Bottom Sheet (Add & Edit) -->
 <div class="sheet-backdrop" id="sheetBackdrop" onclick="if(event.target===this) closeSheet()">
   <div class="sheet-modal">
     <h3 id="sheetTitle">Add Expense</h3>
@@ -685,7 +667,6 @@
   </div>
 </div>
 
-<!-- Undo Toast -->
 <div class="undo-toast" id="undoToast">
   <span id="undoText">Entry deleted</span>
   <button onclick="undoDelete()">Undo</button>
@@ -698,7 +679,18 @@
   let undoTimer = null;
   let sheetState = { type: "expense", editIndex: null };
 
-  const stored = JSON.parse(localStorage.getItem("balanceSheet2027_v2")) || {};
+  // Auto-migrate v1 data if present so users never see an unexpected blank screen
+  let stored = JSON.parse(localStorage.getItem("balanceSheet2027_v2"));
+  if (!stored) {
+    const legacy = JSON.parse(localStorage.getItem("balanceSheet2027"));
+    if (legacy) {
+      stored = { months: legacy, carryEnabled: {}, lastBackupAt: null };
+      localStorage.setItem("balanceSheet2027_v2", JSON.stringify(stored));
+    } else {
+      stored = { months: {}, carryEnabled: {}, lastBackupAt: null };
+    }
+  }
+
   let data = stored.months || {};
   let carryEnabled = stored.carryEnabled || {};
   let lastBackupAt = stored.lastBackupAt || null;
@@ -895,7 +887,7 @@
 
     const chips = type === "expense"
       ? ["pani puri", "momos", "dahi", "auto", "snacks"]
-      : ["salary", "aaji pension", "found in bag"];
+      : ["salary", "aaji pension", "gift", "found in bag"];
     document.getElementById("quickChips").innerHTML = chips.map(c =>
       `<button class="chip" onclick="document.getElementById('sheetDesc').value='${c}'">${c}</button>`
     ).join("");
@@ -904,9 +896,7 @@
     setTimeout(() => document.getElementById("sheetDesc").focus(), 60);
   }
 
-  function closeSheet() {
-    document.getElementById("sheetBackdrop").classList.remove("open");
-  }
+  function closeSheet() { document.getElementById("sheetBackdrop").classList.remove("open"); }
 
   function saveSheetEntry() {
     const desc = document.getElementById("sheetDesc").value.trim();
@@ -992,6 +982,51 @@
   function escapeHtml(str) {
     return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   }
+
+  // Lightweight inline manifest + offline shell cache for Home Screen launches
+  (function setupPwa() {
+    try {
+      const manifest = {
+        name: "2027 Cozy Balance Sheet",
+        short_name: "2027 Sheet",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#faf6ee",
+        theme_color: "#4f6d4a"
+      };
+      const mBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = URL.createObjectURL(mBlob);
+      document.head.appendChild(link);
+    } catch {}
+
+    if ("serviceWorker" in navigator) {
+      const swCode = `
+        const CACHE = 'balance-sheet-2027-v1';
+        self.addEventListener('install', e => {
+          e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])).catch(() => {}));
+          self.skipWaiting();
+        });
+        self.addEventListener('activate', e => {
+          e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))));
+          self.clients.claim();
+        });
+        self.addEventListener('fetch', e => {
+          if (e.request.method !== 'GET') return;
+          e.respondWith(
+            fetch(e.request).then(res => {
+              const copy = res.clone();
+              caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+              return res;
+            }).catch(() => caches.match(e.request).then(r => r || caches.match('./')))
+          );
+        });
+      `;
+      const swBlob = new Blob([swCode], { type: "application/javascript" });
+      navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+    }
+  })();
 
   document.getElementById("incAmt").addEventListener("keydown", e => { if (e.key === "Enter") addFromDesktop("income"); });
   document.getElementById("expAmt").addEventListener("keydown", e => { if (e.key === "Enter") addFromDesktop("expense"); });
